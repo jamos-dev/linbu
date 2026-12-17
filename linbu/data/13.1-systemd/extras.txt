@@ -1,0 +1,3 @@
+d44d28a839ea9daf969cc69150fde59910b2b39361dad81a3bd6cbd19218db11  https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.5p1.tar.gz
+aa1b66a70eace83dc624508745646c08ae561de512ab403adffb93ac87fc72e6  https://curl.se/download/curl-8.21.0.tar.xz
+766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784  https://ftp.gnu.org/gnu/wget/wget-1.25.0.tar.gz

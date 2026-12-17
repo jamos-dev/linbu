@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "groff"
+title = "8.64. Groff-1.24.1"
+chapter = 8
+kind = "package"
+version = "1.24.1"
+tarball = "groff-1.24.1.tar.gz"
+source_dir = "groff-1.24.1"
+
+[[steps]]
+run = '''
+PAGE=A4 ./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make -j1
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

@@ -1,0 +1,26 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "sed"
+title = "6.14. Sed-4.10"
+chapter = 6
+kind = "package"
+version = "4.10"
+tarball = "sed-4.10.tar.xz"
+source_dir = "sed-4.10"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr   \
+            --host=$LFS_TGT \
+            --build=$(./build-aux/config.guess)
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linbu"
+version = "0.1.0"
+description = "Declarative Linux From Scratch build automation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+linbu = "linbu.cli:main"
+
+[tool.setuptools]
+packages = ["linbu"]
+
+[tool.setuptools.package-data]
+linbu = [
+    "data/*.toml.example",
+    "data/*/*.txt",
+    "templates/*",
+    "target/*",
+]

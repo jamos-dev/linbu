@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "zstd"
+title = "8.10. Zstd-1.5.7"
+chapter = 8
+kind = "package"
+version = "1.5.7"
+tarball = "zstd-1.5.7.tar.gz"
+source_dir = "zstd-1.5.7"
+
+[[steps]]
+run = '''
+make prefix=/usr
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make prefix=/usr install
+'''
+
+[[steps]]
+run = '''
+rm -v /usr/lib/libzstd.a
+'''

@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "file"
+title = "8.11. File-5.48"
+chapter = 8
+kind = "package"
+version = "5.48"
+tarball = "file-5.48.tar.gz"
+source_dir = "file-5.48"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

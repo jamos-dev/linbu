@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "less"
+title = "8.45. Less-704"
+chapter = 8
+kind = "package"
+version = "704"
+tarball = "less-704.tar.gz"
+source_dir = "less-704"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr --sysconfdir=/etc
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

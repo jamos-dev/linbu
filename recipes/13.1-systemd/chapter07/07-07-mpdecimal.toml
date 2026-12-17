@@ -1,0 +1,26 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "mpdecimal"
+title = "7.11. mpdecimal-4.0.1"
+chapter = 7
+kind = "package"
+version = "4.0.1"
+tarball = "mpdecimal-4.0.1.tar.gz"
+source_dir = "mpdecimal-4.0.1"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/mpdecimal-4.0.1
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''

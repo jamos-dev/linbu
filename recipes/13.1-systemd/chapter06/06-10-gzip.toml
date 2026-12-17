@@ -1,0 +1,24 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "gzip"
+title = "6.11. Gzip-1.14"
+chapter = 6
+kind = "package"
+version = "1.14"
+tarball = "gzip-1.14.tar.xz"
+source_dir = "gzip-1.14"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr --host=$LFS_TGT
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''

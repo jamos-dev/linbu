@@ -1,0 +1,24 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "texinfo"
+title = "7.13. Texinfo-7.3"
+chapter = 7
+kind = "package"
+version = "7.3"
+tarball = "texinfo-7.3.tar.xz"
+source_dir = "texinfo-7.3"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''

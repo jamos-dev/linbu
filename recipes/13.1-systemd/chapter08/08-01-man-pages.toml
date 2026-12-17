@@ -1,0 +1,19 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "man-pages"
+title = "8.3. Man-pages-6.18"
+chapter = 8
+kind = "package"
+version = "6.18"
+tarball = "man-pages-6.18.tar.xz"
+source_dir = "man-pages-6.18"
+
+[[steps]]
+run = '''
+rm -v man3/crypt*
+'''
+
+[[steps]]
+run = '''
+make -R GIT=false prefix=/usr install
+'''

@@ -1,0 +1,71 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "shadow"
+title = "8.30. Shadow-4.20.2"
+chapter = 8
+kind = "package"
+version = "4.20.2"
+tarball = "shadow-4.20.2.tar.xz"
+source_dir = "shadow-4.20.2"
+
+[[steps]]
+run = '''
+find man -name Makefile.in -exec sed -i 's/getspnam\.3 / /' {} \;
+find man -name Makefile.in -exec sed -i 's/passwd\.5 / /'   {} \;
+'''
+
+[[steps]]
+run = '''
+sed -e 's:#ENCRYPT_METHOD SHA512:ENCRYPT_METHOD YESCRYPT:' \
+    -e 's:/var/spool/mail:/var/mail:'                      \
+    -e '/PATH=/{s@/sbin:@@;s@/bin:@@}'                     \
+    -i etc/login.defs
+'''
+
+[[steps]]
+run = '''
+touch /usr/bin/passwd
+./configure --sysconfdir=/etc   \
+            --disable-static    \
+            --with-{b,yes}crypt \
+            --without-libbsd    \
+            --disable-logind    \
+            --with-group-name-max-length=32
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make exec_prefix=/usr install
+make -C man install-man
+'''
+
+[[steps]]
+run = '''
+pwconv
+'''
+
+[[steps]]
+run = '''
+grpconv
+'''
+
+[[steps]]
+run = '''
+mkdir -p /etc/default
+useradd -D --gid 999
+'''
+
+[[steps]]
+run = '''
+sed -i '/MAIL/s/yes/no/' /etc/default/useradd
+'''
+
+[[steps]]
+run = '''
+touch /etc/sub{u,g}id
+'''

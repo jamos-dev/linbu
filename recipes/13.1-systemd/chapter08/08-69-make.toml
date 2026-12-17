@@ -1,0 +1,31 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "make"
+title = "8.70. Make-4.4.1"
+chapter = 8
+kind = "package"
+version = "4.4.1"
+tarball = "make-4.4.1.tar.gz"
+source_dir = "make-4.4.1"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+chown -R tester .
+su tester -c "PATH=$PATH make check"
+'''
+
+[[steps]]
+run = '''
+make install
+'''

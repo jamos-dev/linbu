@@ -1,0 +1,36 @@
+# cURL from BLFS 13.1-systemd.
+name = "curl"
+title = "cURL-8.21.0"
+chapter = 90
+kind = "package"
+version = "8.21.0"
+tarball = "curl-8.21.0.tar.xz"
+source_dir = "curl-8.21.0"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --with-openssl   \
+            --without-libpsl \
+            --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+
+rm -rf docs/examples/.deps
+
+find docs \( -name Makefile\* -o  \
+             -name \*.1       -o  \
+             -name \*.3       -o  \
+             -name CMakeLists.txt \) -delete
+
+cp -v -R docs -T /usr/share/doc/curl-8.21.0
+'''

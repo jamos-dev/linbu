@@ -1,0 +1,39 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "pcre2"
+title = "8.13. Pcre2-10.47"
+chapter = 8
+kind = "package"
+version = "10.47"
+tarball = "pcre2-10.47.tar.bz2"
+source_dir = "pcre2-10.47"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr                       \
+            --docdir=/usr/share/doc/pcre2-10.47 \
+            --enable-unicode                    \
+            --enable-jit                        \
+            --enable-pcre2-16                   \
+            --enable-pcre2-32                   \
+            --enable-pcre2grep-libz             \
+            --enable-pcre2grep-libbz2           \
+            --enable-pcre2test-libreadline      \
+            --disable-static
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

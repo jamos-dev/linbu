@@ -1,0 +1,35 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "dejagnu"
+title = "8.19. DejaGNU-1.6.3"
+chapter = 8
+kind = "package"
+version = "1.6.3"
+tarball = "dejagnu-1.6.3.tar.gz"
+source_dir = "dejagnu-1.6.3"
+
+[[steps]]
+run = '''
+mkdir -v build
+cd       build
+'''
+
+[[steps]]
+run = '''
+../configure --prefix=/usr
+makeinfo --html --no-split -o doc/dejagnu.html ../doc/dejagnu.texi
+makeinfo --plaintext       -o doc/dejagnu.txt  ../doc/dejagnu.texi
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+install -v -dm755  /usr/share/doc/dejagnu-1.6.3
+install -v -m644   doc/dejagnu.{html,txt} /usr/share/doc/dejagnu-1.6.3
+'''

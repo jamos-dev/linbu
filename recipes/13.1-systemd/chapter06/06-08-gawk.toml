@@ -1,0 +1,31 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "gawk"
+title = "6.9. Gawk-5.4.1"
+chapter = 6
+kind = "package"
+version = "5.4.1"
+tarball = "gawk-5.4.1.tar.xz"
+source_dir = "gawk-5.4.1"
+
+[[steps]]
+run = '''
+sed -i 's/extras//' Makefile.in
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr   \
+            --host=$LFS_TGT \
+            --build=$(build-aux/config.guess)
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''

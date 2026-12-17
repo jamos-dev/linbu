@@ -1,0 +1,57 @@
+# OpenSSH from BLFS 13.1-systemd.
+name = "openssh"
+title = "OpenSSH-10.5p1"
+chapter = 90
+kind = "package"
+version = "10.5p1"
+tarball = "openssh-10.5p1.tar.gz"
+source_dir = "openssh-10.5p1"
+
+[[steps]]
+run = '''
+install -v -g sys -m700 -d /var/lib/sshd
+getent group sshd >/dev/null || groupadd -g 50 sshd
+id -u sshd >/dev/null 2>&1 || \
+    useradd -c 'sshd PrivSep' -d /var/lib/sshd -g sshd -s /bin/false -u 50 sshd
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr                            \
+            --sysconfdir=/etc/ssh                    \
+            --with-privsep-path=/var/lib/sshd        \
+            --with-default-path=/usr/bin             \
+            --with-superuser-path=/usr/sbin:/usr/bin \
+            --with-pid-dir=/run
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+install -v -m755 contrib/ssh-copy-id /usr/bin
+install -v -m644 contrib/ssh-copy-id.1 /usr/share/man/man1
+install -v -m755 -d /usr/share/doc/openssh-10.5p1
+install -v -m644 INSTALL LICENCE OVERVIEW README* /usr/share/doc/openssh-10.5p1
+'''
+
+[[steps]]
+run = '''
+cat > /usr/lib/systemd/system/sshd.service << "EOF"
+[Unit]
+Description=OpenSSH Daemon
+
+[Service]
+ExecStart=/usr/sbin/sshd -D
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+EOF
+'''

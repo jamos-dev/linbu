@@ -1,0 +1,29 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "kmod"
+title = "8.60. Kmod-34.2"
+chapter = 8
+kind = "package"
+version = "34.2"
+tarball = "kmod-34.2.tar.xz"
+source_dir = "kmod-34.2"
+
+[[steps]]
+run = '''
+mkdir -p build
+cd       build
+
+meson setup --prefix=/usr ..    \
+            --buildtype=release \
+            -D manpages=false
+'''
+
+[[steps]]
+run = '''
+ninja
+'''
+
+[[steps]]
+run = '''
+ninja install
+'''

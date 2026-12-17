@@ -1,0 +1,49 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "inetutils"
+title = "8.44. Inetutils-2.8"
+chapter = 8
+kind = "package"
+version = "2.8"
+tarball = "inetutils-2.8.tar.gz"
+source_dir = "inetutils-2.8"
+
+[[steps]]
+run = '''
+sed -i 's/def HAVE_TERMCAP_TGETENT/ 1/' telnet/telnet.c
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr        \
+            --bindir=/usr/bin    \
+            --localstatedir=/var \
+            --disable-logger     \
+            --disable-whois      \
+            --disable-rcp        \
+            --disable-rexec      \
+            --disable-rlogin     \
+            --disable-rsh        \
+            --disable-servers
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+mv -v /usr/{,s}bin/ifconfig
+'''

@@ -1,0 +1,132 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "glibc"
+title = "8.5. Glibc-2.44"
+chapter = 8
+kind = "package"
+version = "2.44"
+tarball = "glibc-2.44.tar.xz"
+source_dir = "glibc-2.44"
+
+[[steps]]
+run = '''
+patch -Np1 -i ../glibc-fhs-1.patch
+'''
+
+[[steps]]
+run = '''
+patch -Np1 -i ../glibc-2.44-upstream_fixes-1.patch
+'''
+
+[[steps]]
+run = '''
+mkdir -v build
+cd       build
+'''
+
+[[steps]]
+run = '''
+../configure --prefix=/usr                   \
+             --disable-werror                \
+             --disable-nscd                  \
+             libc_cv_slibdir=/usr/lib        \
+             --enable-stack-protector=strong \
+             --enable-kernel=5.10
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+test = true
+run = '''
+grep "Timed out" $(find -name \*.out)
+'''
+
+[[steps]]
+run = '''
+touch /etc/ld.so.conf
+'''
+
+[[steps]]
+run = '''
+sed '/test-installation/s@$(PERL)@echo not running@' -i ../Makefile
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+sed '/RTLDLIST=/s@/usr@@g' -i /usr/bin/ldd
+'''
+
+[[steps]]
+run = '''
+cat > /etc/nsswitch.conf << "EOF"
+# Begin /etc/nsswitch.conf
+
+passwd: files systemd
+group: files systemd
+shadow: files systemd
+
+hosts: mymachines resolve [!UNAVAIL=return] files myhostname dns
+networks: files
+
+protocols: files
+services: files
+ethers: files
+rpc: files
+
+# End /etc/nsswitch.conf
+EOF
+'''
+
+[[steps]]
+run = '''
+tar -xf ../../tzdata2026c.tar.gz
+
+ZONEINFO=/usr/share/zoneinfo
+mkdir -pv $ZONEINFO/{posix,right}
+
+for tz in etcetera southamerica northamerica europe africa antarctica  \
+          asia australasia backward; do
+    zic -L /dev/null   -d $ZONEINFO       ${tz}
+    zic -L /dev/null   -d $ZONEINFO/posix ${tz}
+    zic -L leapseconds -d $ZONEINFO/right ${tz}
+done
+
+cp -v zone.tab zone1970.tab iso3166.tab $ZONEINFO
+zic -d $ZONEINFO -p America/New_York
+unset ZONEINFO tz
+'''
+
+[[steps]]
+run = '''
+cat > /etc/ld.so.conf << "EOF"
+# Begin /etc/ld.so.conf
+/usr/local/lib
+/opt/lib
+
+EOF
+'''
+
+[[steps]]
+run = '''
+cat >> /etc/ld.so.conf << "EOF"
+# Add an include directory
+include /etc/ld.so.conf.d/*.conf
+
+EOF
+mkdir -pv /etc/ld.so.conf.d
+'''

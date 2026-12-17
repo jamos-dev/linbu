@@ -1,0 +1,38 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "d-bus"
+title = "8.78. D-Bus-1.16.2"
+chapter = 8
+kind = "package"
+version = "1.16.2"
+tarball = "dbus-1.16.2.tar.xz"
+source_dir = "dbus-1.16.2"
+
+[[steps]]
+run = '''
+mkdir build
+cd    build
+
+meson setup --prefix=/usr --buildtype=release --wrap-mode=nofallback ..
+'''
+
+[[steps]]
+run = '''
+ninja
+'''
+
+[[steps]]
+test = true
+run = '''
+ninja test
+'''
+
+[[steps]]
+run = '''
+ninja install
+'''
+
+[[steps]]
+run = '''
+ln -sfv /etc/machine-id /var/lib/dbus
+'''

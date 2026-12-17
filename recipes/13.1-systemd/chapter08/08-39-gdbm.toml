@@ -1,0 +1,32 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "gdbm"
+title = "8.41. GDBM-1.26"
+chapter = 8
+kind = "package"
+version = "1.26"
+tarball = "gdbm-1.26.tar.gz"
+source_dir = "gdbm-1.26"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --enable-libgdbm-compat
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

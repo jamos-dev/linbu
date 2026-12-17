@@ -1,0 +1,21 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "meson"
+title = "8.59. Meson-1.12.0"
+chapter = 8
+kind = "package"
+version = "1.12.0"
+tarball = "meson-1.12.0.tar.gz"
+source_dir = "meson-1.12.0"
+
+[[steps]]
+run = '''
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps $PWD
+'''
+
+[[steps]]
+run = '''
+pip3 install --no-index --find-links dist meson
+install -vDm644 data/shell-completions/bash/meson /usr/share/bash-completion/completions/meson
+install -vDm644 data/shell-completions/zsh/_meson /usr/share/zsh/site-functions/_meson
+'''

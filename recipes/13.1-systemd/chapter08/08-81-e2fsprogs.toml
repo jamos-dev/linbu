@@ -1,0 +1,65 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "e2fsprogs"
+title = "8.82. E2fsprogs-1.47.4"
+chapter = 8
+kind = "package"
+version = "1.47.4"
+tarball = "e2fsprogs-1.47.4.tar.gz"
+source_dir = "e2fsprogs-1.47.4"
+
+[[steps]]
+run = '''
+mkdir -v build
+cd       build
+'''
+
+[[steps]]
+run = '''
+../configure --prefix=/usr       \
+             --sysconfdir=/etc   \
+             --enable-elf-shlibs \
+             --disable-libblkid  \
+             --disable-libuuid   \
+             --disable-uuidd     \
+             --disable-fsck
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+rm -fv /usr/lib/{libcom_err,libe2p,libext2fs,libss}.a
+'''
+
+[[steps]]
+run = '''
+gunzip -v /usr/share/info/libext2fs.info.gz
+install-info --dir-file=/usr/share/info/dir /usr/share/info/libext2fs.info
+'''
+
+[[steps]]
+run = '''
+makeinfo -o      doc/com_err.info ../lib/et/com_err.texinfo
+install -v -m644 doc/com_err.info /usr/share/info
+install-info --dir-file=/usr/share/info/dir /usr/share/info/com_err.info
+'''
+
+[[steps]]
+run = '''
+sed 's/metadata_csum_seed,//' -i /etc/mke2fs.conf
+'''

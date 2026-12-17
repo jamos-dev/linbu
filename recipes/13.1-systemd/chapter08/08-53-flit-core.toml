@@ -1,0 +1,19 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "flit-core"
+title = "8.55. Flit-Core-4.0.2"
+chapter = 8
+kind = "package"
+version = "4.0.2"
+tarball = "flit_core-4.0.2.tar.gz"
+source_dir = "flit_core-4.0.2"
+
+[[steps]]
+run = '''
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps $PWD
+'''
+
+[[steps]]
+run = '''
+pip3 install --no-index --find-links dist flit_core
+'''

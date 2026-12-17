@@ -1,0 +1,35 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "mpfr"
+title = "8.24. MPFR-4.2.2"
+chapter = 8
+kind = "package"
+version = "4.2.2"
+tarball = "mpfr-4.2.2.tar.xz"
+source_dir = "mpfr-4.2.2"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr        \
+            --disable-static     \
+            --enable-thread-safe \
+            --docdir=/usr/share/doc/mpfr-4.2.2
+'''
+
+[[steps]]
+run = '''
+make
+make html
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+make install-html
+'''

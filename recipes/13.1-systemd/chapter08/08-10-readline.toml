@@ -1,0 +1,52 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "readline"
+title = "8.12. Readline-8.3"
+chapter = 8
+kind = "package"
+version = "8.3"
+tarball = "readline-8.3.tar.gz"
+source_dir = "readline-8.3"
+
+[[steps]]
+run = '''
+sed -i '/MV.*old/d' Makefile.in
+sed -i '/{OLDSUFF}/c:' support/shlib-install
+'''
+
+[[steps]]
+run = '''
+sed -i 's/-Wl,-rpath,[^ ]*//' support/shobj-conf
+'''
+
+[[steps]]
+run = '''
+sed -e '270a\
+     else\
+       chars_avail = 1;'      \
+    -e '288i\   result = -1;' \
+    -i.orig input.c
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --with-curses    \
+            --docdir=/usr/share/doc/readline-8.3
+'''
+
+[[steps]]
+run = '''
+make SHLIB_LIBS="-lncursesw"
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+install -v -m644 doc/*.{ps,pdf,html,dvi} /usr/share/doc/readline-8.3
+'''

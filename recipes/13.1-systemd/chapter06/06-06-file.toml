@@ -1,0 +1,41 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "file"
+title = "6.7. File-5.48"
+chapter = 6
+kind = "package"
+version = "5.48"
+tarball = "file-5.48.tar.gz"
+source_dir = "file-5.48"
+
+[[steps]]
+run = '''
+mkdir build
+pushd build
+  ../configure --disable-bzlib      \
+               --disable-libseccomp \
+               --disable-xzlib      \
+               --disable-zlib
+  make
+popd
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr --host=$LFS_TGT --build=$(./config.guess)
+'''
+
+[[steps]]
+run = '''
+make FILE_COMPILE=$(pwd)/build/src/file
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''
+
+[[steps]]
+run = '''
+rm -v $LFS/usr/lib/libmagic.la
+'''

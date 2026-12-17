@@ -1,0 +1,33 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "perl"
+title = "7.9. Perl-5.44.0"
+chapter = 7
+kind = "package"
+version = "5.44.0"
+tarball = "perl-5.44.0.tar.xz"
+source_dir = "perl-5.44.0"
+
+[[steps]]
+run = '''
+sh Configure -des                                         \
+             -D prefix=/usr                               \
+             -D vendorprefix=/usr                         \
+             -D useshrplib                                \
+             -D privlib=/usr/lib/perl5/5.44/core_perl     \
+             -D archlib=/usr/lib/perl5/5.44/core_perl     \
+             -D sitelib=/usr/lib/perl5/5.44/site_perl     \
+             -D sitearch=/usr/lib/perl5/5.44/site_perl    \
+             -D vendorlib=/usr/lib/perl5/5.44/vendor_perl \
+             -D vendorarch=/usr/lib/perl5/5.44/vendor_perl
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''

@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "autoconf"
+title = "8.47. Autoconf-2.73"
+chapter = 8
+kind = "package"
+version = "2.73"
+tarball = "autoconf-2.73.tar.xz"
+source_dir = "autoconf-2.73"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

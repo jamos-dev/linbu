@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "gperf"
+title = "8.42. Gperf-3.3"
+chapter = 8
+kind = "package"
+version = "3.3"
+tarball = "gperf-3.3.tar.gz"
+source_dir = "gperf-3.3"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr --docdir=/usr/share/doc/gperf-3.3
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

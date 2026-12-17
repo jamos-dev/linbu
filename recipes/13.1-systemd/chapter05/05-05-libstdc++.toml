@@ -1,0 +1,43 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "libstdc++"
+title = "5.6. Libstdc++ from GCC-16.2.0"
+chapter = 5
+kind = "package"
+version = "16.2.0"
+tarball = "gcc-16.2.0.tar.xz"
+source_dir = "gcc-16.2.0"
+
+[[steps]]
+run = '''
+mkdir -v build
+cd       build
+'''
+
+[[steps]]
+run = '''
+../libstdc++-v3/configure      \
+    --host=$LFS_TGT            \
+    --build=$(../config.guess) \
+    CXX=$LFS_TGT-gcc           \
+    --prefix=/usr              \
+    --disable-multilib         \
+    --disable-nls              \
+    --disable-libstdcxx-pch    \
+    --with-gxx-include-dir=/tools/$LFS_TGT/include/c++/16.2.0
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''
+
+[[steps]]
+run = '''
+rm -v $LFS/usr/lib/lib{stdc++{,exp,fs},supc++}.la
+'''

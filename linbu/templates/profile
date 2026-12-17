@@ -1,0 +1,19 @@
+# Begin /etc/profile
+
+# Set the default locale.
+if [ -f /etc/locale.conf ]; then
+    . /etc/locale.conf
+    export LANG
+fi
+
+# Make sure the PATH is sane.
+export PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+
+# Load inputrc for interactive shells.
+if [ -n "$BASH_VERSION" ] && [ -f /etc/inputrc ]; then
+    export INPUTRC=/etc/inputrc
+fi
+
+umask 022
+
+# End /etc/profile

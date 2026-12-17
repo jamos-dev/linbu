@@ -1,0 +1,103 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "glibc"
+title = "5.5. Glibc-2.44"
+chapter = 5
+kind = "package"
+version = "2.44"
+tarball = "glibc-2.44.tar.xz"
+source_dir = "glibc-2.44"
+
+[[steps]]
+run = '''
+case $(uname -m) in
+    i?86)   ln -sfv ld-linux.so.2 $LFS/lib/ld-lsb.so.3
+    ;;
+    x86_64) ln -sfv ../lib/ld-linux-x86-64.so.2 $LFS/lib64
+            ln -sfv ../lib/ld-linux-x86-64.so.2 $LFS/lib64/ld-lsb-x86-64.so.3
+    ;;
+esac
+'''
+
+[[steps]]
+run = '''
+patch -Np1 -i ../glibc-fhs-1.patch
+'''
+
+[[steps]]
+run = '''
+patch -Np1 -i ../glibc-2.44-upstream_fixes-1.patch
+'''
+
+[[steps]]
+run = '''
+mkdir -v build
+cd       build
+'''
+
+[[steps]]
+run = '''
+echo "rootsbindir=/usr/sbin" > configparms
+'''
+
+[[steps]]
+run = '''
+../configure                             \
+      --prefix=/usr                      \
+      --host=$LFS_TGT                    \
+      --build=$(../scripts/config.guess) \
+      --disable-nscd                     \
+      libc_cv_slibdir=/usr/lib           \
+      --enable-kernel=5.10
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''
+
+[[steps]]
+run = '''
+sed '/RTLDLIST=/s@/usr@@g' -i $LFS/usr/bin/ldd
+'''
+
+[[steps]]
+run = '''
+echo 'int main(){}' | $LFS_TGT-gcc -x c - -v -Wl,--verbose &> dummy.log
+$LFS_TGT-readelf -l a.out | grep ': /lib'
+'''
+
+[[steps]]
+run = '''
+grep -E -o "$LFS/lib.*/S?crt[1in].*succeeded" dummy.log
+'''
+
+[[steps]]
+run = '''
+grep -B3 "^ $LFS/usr/include" dummy.log
+'''
+
+[[steps]]
+run = '''
+grep 'SEARCH.*/usr/lib' dummy.log |sed 's|; |\n|g'
+'''
+
+[[steps]]
+run = '''
+grep "/lib.*/libc.so.6 " dummy.log
+'''
+
+[[steps]]
+run = '''
+grep found dummy.log
+'''
+
+[[steps]]
+run = '''
+rm -v a.out dummy.log
+'''

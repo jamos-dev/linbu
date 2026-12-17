@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "automake"
+title = "8.48. Automake-1.18.1"
+chapter = 8
+kind = "package"
+version = "1.18.1"
+tarball = "automake-1.18.1.tar.xz"
+source_dir = "automake-1.18.1"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr --docdir=/usr/share/doc/automake-1.18.1
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make -j$(($(nproc)>4?$(nproc):4)) check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

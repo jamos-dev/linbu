@@ -1,0 +1,131 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "gcc"
+title = "8.32. GCC-16.2.0"
+chapter = 8
+kind = "package"
+version = "16.2.0"
+tarball = "gcc-16.2.0.tar.xz"
+source_dir = "gcc-16.2.0"
+
+[[steps]]
+run = '''
+case $(uname -m) in
+  x86_64)
+    sed -e '/m64=/s/lib64/lib/' \
+        -i.orig gcc/config/i386/t-linux64
+  ;;
+esac
+'''
+
+[[steps]]
+run = '''
+mkdir -v build
+cd       build
+'''
+
+[[steps]]
+run = '''
+../configure --prefix=/usr            \
+             LD=ld                    \
+             --enable-languages=c,c++ \
+             --enable-default-pie     \
+             --enable-default-ssp     \
+             --enable-host-pie        \
+             --enable-targets=all     \
+             --disable-multilib       \
+             --disable-bootstrap      \
+             --disable-fixincludes    \
+             --with-system-zlib
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+ulimit -s -H unlimited
+'''
+
+[[steps]]
+test = true
+run = '''
+chown -R tester .
+su tester -c "PATH=$PATH make -k check"
+'''
+
+[[steps]]
+test = true
+run = '''
+../contrib/test_summary -t
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+chown -v -R root:root $(gcc -print-file-name=include){,-fixed}
+'''
+
+[[steps]]
+run = '''
+ln -svr /usr/bin/cpp /usr/lib
+'''
+
+[[steps]]
+run = '''
+ln -sv gcc.1 /usr/share/man/man1/cc.1
+'''
+
+[[steps]]
+run = '''
+ln -sfvr $(gcc -print-prog-name=liblto_plugin.so) /usr/lib/bfd-plugins/
+'''
+
+[[steps]]
+run = '''
+echo 'int main(){}' | cc -x c - -v -Wl,--verbose &> dummy.log
+readelf -l a.out | grep ': /lib'
+'''
+
+[[steps]]
+run = '''
+grep -E -o '/usr/lib.*/S?crt[1in].*succeeded' dummy.log
+'''
+
+[[steps]]
+run = '''
+grep -B4 '^ /usr/include' dummy.log
+'''
+
+[[steps]]
+run = '''
+grep 'SEARCH.*/usr/lib' dummy.log |sed 's|; |\n|g'
+'''
+
+[[steps]]
+run = '''
+grep "/lib.*/libc.so.6 " dummy.log
+'''
+
+[[steps]]
+run = '''
+grep found dummy.log
+'''
+
+[[steps]]
+run = '''
+rm -v a.out dummy.log
+'''
+
+[[steps]]
+run = '''
+mkdir -pv /usr/share/gdb/auto-load/usr/lib
+mv -v /usr/lib/*gdb.py /usr/share/gdb/auto-load/usr/lib
+'''

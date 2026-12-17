@@ -1,0 +1,46 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "gmp"
+title = "8.23. GMP-6.3.0"
+chapter = 8
+kind = "package"
+version = "6.3.0"
+tarball = "gmp-6.3.0.tar.xz"
+source_dir = "gmp-6.3.0"
+
+[[steps]]
+run = '''
+sed -i '/long long t1;/,+1s/()/(...)/' configure
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --enable-cxx     \
+            --disable-static \
+            --docdir=/usr/share/doc/gmp-6.3.0
+'''
+
+[[steps]]
+run = '''
+make
+make html
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+test = true
+run = '''
+cat $(find -name '*.log') | grep -c ^PASS
+'''
+
+[[steps]]
+run = '''
+make install
+make install-html
+'''

@@ -1,0 +1,27 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "findutils"
+title = "6.8. Findutils-4.11.0"
+chapter = 6
+kind = "package"
+version = "4.11.0"
+tarball = "findutils-4.11.0.tar.xz"
+source_dir = "findutils-4.11.0"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr                   \
+            --localstatedir=/var/lib/locate \
+            --host=$LFS_TGT                 \
+            --build=$(build-aux/config.guess)
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''

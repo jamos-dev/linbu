@@ -1,0 +1,21 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "linux-headers"
+title = "5.4. Linux-7.1.8 API Headers"
+chapter = 5
+kind = "package"
+version = "7.1.8"
+tarball = "linux-7.1.8.tar.xz"
+source_dir = "linux-7.1.8"
+
+[[steps]]
+run = '''
+make mrproper
+'''
+
+[[steps]]
+run = '''
+make headers
+find usr/include -type f ! -name '*.h' -delete
+cp -rv usr/include $LFS/usr
+'''

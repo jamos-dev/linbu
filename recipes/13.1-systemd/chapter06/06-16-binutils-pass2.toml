@@ -1,0 +1,51 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "binutils-pass2"
+title = "6.17. Binutils-2.47 - Pass 2"
+chapter = 6
+kind = "package"
+version = "2.47"
+pass = 2
+tarball = "binutils-2.47.tar.xz"
+source_dir = "binutils-2.47"
+
+[[steps]]
+run = '''
+sed '6031s/$add_dir//' -i ltmain.sh
+'''
+
+[[steps]]
+run = '''
+mkdir -v build
+cd       build
+'''
+
+[[steps]]
+run = '''
+../configure                   \
+    --prefix=/usr              \
+    --build=$(../config.guess) \
+    --host=$LFS_TGT            \
+    --disable-nls              \
+    --enable-shared            \
+    --enable-gprofng=no        \
+    --disable-werror           \
+    --enable-64-bit-bfd        \
+    --enable-new-dtags         \
+    --enable-default-hash-style=gnu
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''
+
+[[steps]]
+run = '''
+rm -v $LFS/usr/lib/lib{bfd,ctf,ctf-nobfd,opcodes,sframe}.{a,la}
+'''

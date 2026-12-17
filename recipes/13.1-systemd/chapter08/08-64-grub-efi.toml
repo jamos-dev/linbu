@@ -1,0 +1,54 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "grub-efi"
+title = "8.65. GRUB-2.14 (EFI modules)"
+chapter = 8
+kind = "package"
+version = "2.14"
+tarball = "grub-2.14.tar.xz"
+source_dir = "grub-2.14"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr       \
+            --sysconfdir=/etc   \
+            --target=x86_64     \
+            --with-platform=efi \
+            --disable-efiemu    \
+            --disable-werror
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+make clean
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr       \
+            --sysconfdir=/etc   \
+            --target=i386       \
+            --with-platform=efi \
+            --disable-efiemu    \
+            --disable-werror
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''

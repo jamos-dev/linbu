@@ -1,0 +1,35 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "libtool"
+title = "8.40. Libtool-2.6.2"
+chapter = 8
+kind = "package"
+version = "2.6.2"
+tarball = "libtool-2.6.2.tar.xz"
+source_dir = "libtool-2.6.2"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+rm -fv /usr/lib/libltdl.a
+'''

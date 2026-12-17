@@ -1,0 +1,32 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "xz"
+title = "8.8. Xz-5.8.3"
+chapter = 8
+kind = "package"
+version = "5.8.3"
+tarball = "xz-5.8.3.tar.xz"
+source_dir = "xz-5.8.3"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/xz-5.8.3
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

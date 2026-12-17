@@ -1,0 +1,45 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "pkgconf"
+title = "8.21. Pkgconf-3.0.5"
+chapter = 8
+kind = "package"
+version = "3.0.5"
+tarball = "pkgconf-3.0.5.tar.xz"
+source_dir = "pkgconf-3.0.5"
+
+[[steps]]
+run = '''
+tar -xf ../meson-1.12.0.tar.gz
+'''
+
+[[steps]]
+run = '''
+mkdir build
+cd    build
+
+python3 ../meson-1.12.0/meson.py setup --prefix=/usr --buildtype=release ..
+'''
+
+[[steps]]
+run = '''
+ninja
+'''
+
+[[steps]]
+test = true
+run = '''
+ninja test
+'''
+
+[[steps]]
+run = '''
+ninja install
+mv /usr/share/doc/pkgconf{,-3.0.5}
+'''
+
+[[steps]]
+run = '''
+ln -sv pkgconf   /usr/bin/pkg-config
+ln -sv pkgconf.1 /usr/share/man/man1/pkg-config.1
+'''

@@ -1,0 +1,36 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "procps-ng"
+title = "8.80. Procps-ng-4.0.7"
+chapter = 8
+kind = "package"
+version = "4.0.7"
+tarball = "procps-ng-4.0.7.tar.xz"
+source_dir = "procps-ng-4.0.7"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr                           \
+            --docdir=/usr/share/doc/procps-ng-4.0.7 \
+            --disable-static                        \
+            --disable-kill                          \
+            --enable-watch8bit                      \
+            --with-systemd
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+chown -R tester .
+su tester -c "PATH=$PATH make check"
+'''
+
+[[steps]]
+run = '''
+make install
+'''

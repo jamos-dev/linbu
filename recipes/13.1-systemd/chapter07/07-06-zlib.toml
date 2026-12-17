@@ -1,0 +1,29 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "zlib"
+title = "7.10. Zlib-1.3.2"
+chapter = 7
+kind = "package"
+version = "1.3.2"
+tarball = "zlib-1.3.2.tar.gz"
+source_dir = "zlib-1.3.2"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+rm -fv /usr/lib/libz.a
+'''

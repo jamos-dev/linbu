@@ -1,0 +1,24 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "libpipeline"
+title = "8.69. Libpipeline-1.5.8"
+chapter = 8
+kind = "package"
+version = "1.5.8"
+tarball = "libpipeline-1.5.8.tar.gz"
+source_dir = "libpipeline-1.5.8"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''

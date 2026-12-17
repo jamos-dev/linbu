@@ -1,0 +1,47 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "gawk"
+title = "8.31. Gawk-5.4.1"
+chapter = 8
+kind = "package"
+version = "5.4.1"
+tarball = "gawk-5.4.1.tar.xz"
+source_dir = "gawk-5.4.1"
+
+[[steps]]
+run = '''
+sed -i 's/extras//' Makefile.in
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+chown -R tester .
+su tester -c "PATH=$PATH make check"
+'''
+
+[[steps]]
+run = '''
+rm -f /usr/bin/gawk-5.4.1
+make install
+'''
+
+[[steps]]
+run = '''
+ln -sv gawk.1 /usr/share/man/man1/awk.1
+'''
+
+[[steps]]
+run = '''
+install -vDm644 doc/{awkforai.txt,*.{eps,pdf,jpg}} -t /usr/share/doc/gawk-5.4.1
+'''

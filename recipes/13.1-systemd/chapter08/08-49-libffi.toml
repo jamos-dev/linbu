@@ -1,0 +1,32 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "libffi"
+title = "8.51. Libffi-3.8.0"
+chapter = 8
+kind = "package"
+version = "3.8.0"
+tarball = "libffi-3.8.0.tar.gz"
+source_dir = "libffi-3.8.0"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --with-gcc-arch=native
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

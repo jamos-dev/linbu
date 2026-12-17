@@ -1,0 +1,40 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "sqlite"
+title = "8.52. Sqlite-3530400"
+chapter = 8
+kind = "package"
+version = "3530400"
+tarball = "sqlite-autoconf-3530400.tar.gz"
+source_dir = "sqlite-autoconf-3530400"
+
+[[steps]]
+run = '''
+python3 -m zipfile -e ../sqlite-doc-3530400.zip .
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr     \
+            --disable-static  \
+            --enable-fts{4,5} \
+            CPPFLAGS="-D SQLITE_ENABLE_COLUMN_METADATA=1 \
+                      -D SQLITE_ENABLE_UNLOCK_NOTIFY=1   \
+                      -D SQLITE_ENABLE_DBSTAT_VTAB=1     \
+                      -D SQLITE_SECURE_DELETE=1"
+'''
+
+[[steps]]
+run = '''
+make LDFLAGS.rpath=""
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+cp -v -R sqlite-doc-3530400 -T /usr/share/doc/sqlite-3.53.4
+'''

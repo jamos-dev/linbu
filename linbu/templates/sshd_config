@@ -1,0 +1,10 @@
+# Begin sshd_config additions from linbu
+
+Port $port
+PermitRootLogin $permit_root_login
+PasswordAuthentication $password_authentication
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+UseDNS no
+
+# End sshd_config additions from linbu

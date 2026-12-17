@@ -1,0 +1,33 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "xz"
+title = "6.16. Xz-5.8.3"
+chapter = 6
+kind = "package"
+version = "5.8.3"
+tarball = "xz-5.8.3.tar.xz"
+source_dir = "xz-5.8.3"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr                     \
+            --host=$LFS_TGT                   \
+            --build=$(build-aux/config.guess) \
+            --disable-static                  \
+            --docdir=/usr/share/doc/xz-5.8.3
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make DESTDIR=$LFS install
+'''
+
+[[steps]]
+run = '''
+rm -v $LFS/usr/lib/liblzma.la
+'''

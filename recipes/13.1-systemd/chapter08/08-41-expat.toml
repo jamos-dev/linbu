@@ -1,0 +1,37 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "expat"
+title = "8.43. Expat-2.8.3"
+chapter = 8
+kind = "package"
+version = "2.8.3"
+tarball = "expat-2.8.3.tar.xz"
+source_dir = "expat-2.8.3"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/expat-2.8.3
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+install -v -m644 doc/*.{html,css} /usr/share/doc/expat-2.8.3
+'''

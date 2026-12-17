@@ -1,0 +1,34 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "mpc"
+title = "8.25. MPC-1.4.1"
+chapter = 8
+kind = "package"
+version = "1.4.1"
+tarball = "mpc-1.4.1.tar.xz"
+source_dir = "mpc-1.4.1"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/mpc-1.4.1
+'''
+
+[[steps]]
+run = '''
+make
+make html
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+make install-html
+'''

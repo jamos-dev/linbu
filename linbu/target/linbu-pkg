@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""linbu-pkg - inspect, verify, restore and remove packages recorded by linbu."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import stat
+import subprocess
+import sys
+from pathlib import Path
+
+DB = Path("/var/lib/linbu/packages")
+
+
+def packages() -> list[Path]:
+    if not DB.is_dir():
+        return []
+    return sorted(p for p in DB.iterdir() if (p / "manifest.json").is_file())
+
+
+def load(name: str) -> dict:
+    path = DB / name / "manifest.json"
+    if not path.is_file():
+        sys.exit(f"linbu-pkg: package not found: {name}")
+    return json.loads(path.read_text())
+
+
+def archive(name: str) -> Path | None:
+    for ext in ("tar.gz", "tar.xz", "tar.zst"):
+        p = DB / name / f"files.{ext}"
+        if p.is_file():
+            return p
+    return None
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    pkgs = packages()
+    if not pkgs:
+        print("no packages recorded")
+        return 0
+    for p in pkgs:
+        try:
+            manifest = json.loads((p / "manifest.json").read_text())
+        except Exception:
+            print(f"{p.name:<30} (broken manifest)")
+            continue
+        print(f"{p.name:<24} {manifest.get('version', ''):<16} "
+              f"{len(manifest.get('files', [])):>5} files")
+    return 0
+
+
+def cmd_files(args: argparse.Namespace) -> int:
+    manifest = load(args.package)
+    for entry in manifest.get("files", []):
+        print(entry["path"])
+    return 0
+
+
+def cmd_info(args: argparse.Namespace) -> int:
+    m = load(args.package)
+    print(f"name:       {m['name']}")
+    print(f"version:    {m.get('version', '')}")
+    print(f"chapter:    {m.get('chapter', '')}")
+    print(f"installed:  {m.get('installed_at', '')}")
+    print(f"files:      {len(m.get('files', []))}")
+    a = archive(args.package)
+    print(f"archive:    {a if a else 'none'}")
+    return 0
+
+
+def _safe(path: str) -> bool:
+    return path.startswith("/") and ".." not in Path(path).parts
+
+
+def cmd_remove(args: argparse.Namespace) -> int:
+    m = load(args.package)
+    files = [e for e in m.get("files", []) if _safe(e["path"])]
+    if not args.force:
+        print(f"will remove {len(files)} files from {args.package}", file=sys.stderr)
+        answer = input("type the package name to confirm: ")
+        if answer != args.package:
+            print("aborted", file=sys.stderr)
+            return 1
+    # Remove files first, then directories (deepest first).
+    dirs: list[str] = []
+    failures = 0
+    for entry in sorted(files, key=lambda e: e["path"], reverse=True):
+        p = Path(entry["path"])
+        try:
+            if p.is_symlink() or p.is_file():
+                p.unlink()
+            elif p.is_dir():
+                dirs.append(str(p))
+        except FileNotFoundError:
+            pass
+        except OSError as exc:
+            print(f"cannot remove {p}: {exc}", file=sys.stderr)
+            failures += 1
+    for d in sorted(set(dirs), key=len, reverse=True):
+        try:
+            Path(d).rmdir()
+        except OSError:
+            pass
+    if failures:
+        print(f"{failures} files could not be removed", file=sys.stderr)
+        return 1
+    shutil.rmtree(DB / args.package)
+    print(f"removed {args.package}")
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    names = [args.package] if args.package else [p.name for p in packages()]
+    bad = 0
+    for name in names:
+        m = load(name)
+        for entry in m.get("files", []):
+            p = Path(entry["path"])
+            if not (p.exists() or p.is_symlink()):
+                print(f"missing: {p}")
+                bad += 1
+                continue
+            st = p.lstat()
+            kind = "d" if stat.S_ISDIR(st.st_mode) else "l" if stat.S_ISLNK(st.st_mode) else "f"
+            if entry["type"] != kind:
+                print(f"type changed: {p}")
+                bad += 1
+            elif kind == "f" and entry.get("size") is not None and st.st_size != entry["size"]:
+                print(f"size changed: {p}")
+                bad += 1
+            elif oct(stat.S_IMODE(st.st_mode)) != entry["mode"]:
+                print(f"mode changed: {p}")
+                bad += 1
+    if bad:
+        print(f"{bad} differences found", file=sys.stderr)
+        return 1
+    print("ok")
+    return 0
+
+
+def cmd_restore(args: argparse.Namespace) -> int:
+    a = archive(args.package)
+    if not a:
+        sys.exit(f"linbu-pkg: no archive for {args.package}")
+    print(f"restoring {a} to /")
+    return subprocess.call(["tar", "-xpf", str(a), "-C", "/"])
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="linbu-pkg", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("list", help="list recorded packages")
+    p.set_defaults(func=cmd_list)
+
+    p = sub.add_parser("files", help="list files owned by a package")
+    p.add_argument("package")
+    p.set_defaults(func=cmd_files)
+
+    p = sub.add_parser("info", help="show package details")
+    p.add_argument("package")
+    p.set_defaults(func=cmd_info)
+
+    p = sub.add_parser("verify", help="check recorded files")
+    p.add_argument("package", nargs="?")
+    p.set_defaults(func=cmd_verify)
+
+    p = sub.add_parser("remove", help="remove a package")
+    p.add_argument("package")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=cmd_remove)
+
+    p = sub.add_parser("restore", help="extract the package archive over /")
+    p.add_argument("package")
+    p.set_defaults(func=cmd_restore)
+
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

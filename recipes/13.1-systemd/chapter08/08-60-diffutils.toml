@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "diffutils"
+title = "8.62. Diffutils-3.12"
+chapter = 8
+kind = "package"
+version = "3.12"
+tarball = "diffutils-3.12.tar.xz"
+source_dir = "diffutils-3.12"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

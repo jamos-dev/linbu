@@ -1,0 +1,32 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "acl"
+title = "8.27. Acl-2.4.0"
+chapter = 8
+kind = "package"
+version = "2.4.0"
+tarball = "acl-2.4.0.tar.xz"
+source_dir = "acl-2.4.0"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/acl-2.4.0
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

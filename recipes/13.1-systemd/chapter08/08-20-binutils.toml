@@ -1,0 +1,58 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "binutils"
+title = "8.22. Binutils-2.47"
+chapter = 8
+kind = "package"
+version = "2.47"
+tarball = "binutils-2.47.tar.xz"
+source_dir = "binutils-2.47"
+
+[[steps]]
+run = '''
+mkdir -v build
+cd       build
+'''
+
+[[steps]]
+run = '''
+../configure --prefix=/usr       \
+             --sysconfdir=/etc   \
+             --enable-ld=default \
+             --enable-plugins    \
+             --enable-shared     \
+             --disable-werror    \
+             --enable-64-bit-bfd \
+             --enable-new-dtags  \
+             --with-system-zlib  \
+             --with-lib-path=/usr/lib \
+             --enable-default-hash-style=gnu
+'''
+
+[[steps]]
+run = '''
+make tooldir=/usr
+'''
+
+[[steps]]
+test = true
+run = '''
+make -k check
+'''
+
+[[steps]]
+test = true
+run = '''
+grep '^FAIL:' $(find -name '*.log')
+'''
+
+[[steps]]
+run = '''
+make tooldir=/usr install
+'''
+
+[[steps]]
+run = '''
+rm -rfv /usr/lib/lib{bfd,ctf,ctf-nobfd,gprofng,opcodes,sframe}.a \
+        /usr/share/doc/gprofng/
+'''

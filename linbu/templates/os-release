@@ -1,0 +1,5 @@
+NAME="$os_name"
+VERSION="$os_version"
+ID=linbu
+PRETTY_NAME="$os_name $os_version"
+HOME_URL="https://www.linuxfromscratch.org/"

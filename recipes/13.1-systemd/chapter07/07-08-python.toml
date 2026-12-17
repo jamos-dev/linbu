@@ -1,0 +1,27 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "python"
+title = "7.12. Python-3.14.7"
+chapter = 7
+kind = "package"
+version = "3.14.7"
+tarball = "Python-3.14.7.tar.xz"
+source_dir = "Python-3.14.7"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr       \
+            --enable-shared     \
+            --without-ensurepip \
+            --without-static-libpython
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''

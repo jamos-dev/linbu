@@ -1,0 +1,7 @@
+[Match]
+$match
+
+[Network]
+Address=$address
+$gateway
+$dns

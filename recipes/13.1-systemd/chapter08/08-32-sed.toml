@@ -1,0 +1,33 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "sed"
+title = "8.34. Sed-4.10"
+chapter = 8
+kind = "package"
+version = "4.10"
+tarball = "sed-4.10.tar.xz"
+source_dir = "sed-4.10"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+make html
+'''
+
+[[steps]]
+test = true
+run = '''
+chown -R tester .
+su tester -c "PATH=$PATH make check"
+'''
+
+[[steps]]
+run = '''
+make install
+install -vDm644 doc/sed.html -t /usr/share/doc/sed-4.10
+'''

@@ -1,0 +1,70 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "coreutils"
+title = "8.61. Coreutils-9.11"
+chapter = 8
+kind = "package"
+version = "9.11"
+tarball = "coreutils-9.11.tar.xz"
+source_dir = "coreutils-9.11"
+
+[[steps]]
+run = '''
+patch -Np1 -i ../coreutils-9.11-i18n-1.patch
+'''
+
+[[steps]]
+run = '''
+autoreconf -fv
+automake -af
+FORCE_UNSAFE_CONFIGURE=1 ./configure \
+            --prefix=/usr
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make NON_ROOT_USERNAME=tester check-root
+'''
+
+[[steps]]
+test = true
+run = '''
+groupadd -g 102 dummy -U tester
+'''
+
+[[steps]]
+test = true
+run = '''
+chown -R tester . 
+'''
+
+[[steps]]
+test = true
+run = '''
+su tester -c "PATH=$PATH make -k RUN_EXPENSIVE_TESTS=yes check" \
+   < /dev/null
+'''
+
+[[steps]]
+test = true
+run = '''
+groupdel dummy
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+mv -v /usr/bin/chroot /usr/sbin
+mv -v /usr/share/man/man1/chroot.1 /usr/share/man/man8/chroot.8
+sed -i 's/"1"/"8"/' /usr/share/man/man8/chroot.8
+'''

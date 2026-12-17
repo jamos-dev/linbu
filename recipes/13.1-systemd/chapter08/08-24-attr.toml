@@ -1,0 +1,33 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "attr"
+title = "8.26. Attr-2.6.0"
+chapter = 8
+kind = "package"
+version = "2.6.0"
+tarball = "attr-2.6.0.tar.gz"
+source_dir = "attr-2.6.0"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr     \
+            --disable-static  \
+            --sysconfdir=/etc \
+            --docdir=/usr/share/doc/attr-2.6.0
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''

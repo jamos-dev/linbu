@@ -1,0 +1,33 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "gettext"
+title = "8.36. Gettext-1.0"
+chapter = 8
+kind = "package"
+version = "1.0"
+tarball = "gettext-1.0.tar.xz"
+source_dir = "gettext-1.0"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/gettext-1.0
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+chmod -v 0755 /usr/lib/preloadable_libintl.so
+'''

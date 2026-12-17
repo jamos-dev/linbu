@@ -1,0 +1,75 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "systemd"
+title = "8.77. Systemd-261.2"
+chapter = 8
+kind = "package"
+version = "261.2"
+tarball = "systemd-261.2.tar.gz"
+source_dir = "systemd-261.2"
+
+[[steps]]
+run = '''
+sed -e 's/GROUP="render"/GROUP="video"/' \
+    -e 's/GROUP="sgx", //'               \
+    -i rules.d/50-udev-default.rules.in
+'''
+
+[[steps]]
+run = '''
+mkdir -p build
+cd       build
+
+meson setup ..                \
+      --prefix=/usr           \
+      --buildtype=release     \
+      -D default-dnssec=no    \
+      -D firstboot=false      \
+      -D install-tests=false  \
+      -D ldconfig=false       \
+      -D sysusers=false       \
+      -D rpmmacrosdir=no      \
+      -D homed=disabled       \
+      -D man=disabled         \
+      -D mode=release         \
+      -D pamconfdir=no        \
+      -D dev-kvm-mode=0660    \
+      -D nobody-group=nogroup \
+      -D sysupdate=disabled   \
+      -D ukify=disabled       \
+      -D docdir=/usr/share/doc/systemd-261.2
+'''
+
+[[steps]]
+run = '''
+ninja
+'''
+
+[[steps]]
+test = true
+run = '''
+echo 'NAME="Linux From Scratch"' > /etc/os-release
+unshare -m ninja test
+'''
+
+[[steps]]
+run = '''
+ninja install
+'''
+
+[[steps]]
+run = '''
+tar -xf ../../systemd-man-pages-261.2.tar.xz \
+    --no-same-owner --strip-components=1     \
+    -C /usr/share/man
+'''
+
+[[steps]]
+run = '''
+systemd-machine-id-setup
+'''
+
+[[steps]]
+run = '''
+systemctl preset-all
+'''

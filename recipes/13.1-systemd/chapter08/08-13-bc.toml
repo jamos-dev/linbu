@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "bc"
+title = "8.15. Bc-7.0.3"
+chapter = 8
+kind = "package"
+version = "7.0.3"
+tarball = "bc-7.0.3.tar.xz"
+source_dir = "bc-7.0.3"
+
+[[steps]]
+run = '''
+CC='gcc -std=c99' ./configure --prefix=/usr -G -O3 -r
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make test
+'''
+
+[[steps]]
+run = '''
+make install
+'''

@@ -1,0 +1,30 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "iproute2"
+title = "8.67. IPRoute2-7.1.0"
+chapter = 8
+kind = "package"
+version = "7.1.0"
+tarball = "iproute2-7.1.0.tar.xz"
+source_dir = "iproute2-7.1.0"
+
+[[steps]]
+run = '''
+sed -i /ARPD/d Makefile
+rm -fv man/man8/arpd.8
+'''
+
+[[steps]]
+run = '''
+make NETNS_RUN_DIR=/run/netns
+'''
+
+[[steps]]
+run = '''
+make SBINDIR=/usr/sbin install
+'''
+
+[[steps]]
+run = '''
+install -vDm644 COPYING README* -t /usr/share/doc/iproute2-7.1.0
+'''

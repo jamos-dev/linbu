@@ -1,0 +1,46 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "kbd"
+title = "8.68. Kbd-2.10.0"
+chapter = 8
+kind = "package"
+version = "2.10.0"
+tarball = "kbd-2.10.0.tar.xz"
+source_dir = "kbd-2.10.0"
+
+[[steps]]
+run = '''
+patch -Np1 -i ../kbd-2.10.0-backspace-1.patch
+'''
+
+[[steps]]
+run = '''
+sed -i '/RESIZECONS_PROGS=/s/yes/no/' configure
+sed -i 's/resizecons.8 //' docs/man/man8/Makefile.in
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr --disable-vlock
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+test = true
+run = '''
+make check
+'''
+
+[[steps]]
+run = '''
+make install
+'''
+
+[[steps]]
+run = '''
+cp -R -v docs/doc -T /usr/share/doc/kbd-2.10.0
+'''

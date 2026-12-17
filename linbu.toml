@@ -1,0 +1,105 @@
+[build]
+# LFS book whose recipes and source list live under linbu/data/<book>/
+book = "13.1-systemd"
+arch = "x86_64"
+
+# Parallel make jobs. The chapter 5/6 host tools may need -j1 for GCC.
+jobs = 4
+
+# Test suites are expensive. With false, steps marked test = true are skipped.
+tests = false
+keep_going = false
+
+# Post-build phases from the book.
+strip = true
+cleanup = true
+keep_sources = false
+
+# Mount point for the image while building. Must be empty when unmounted.
+lfs = "/mnt/lfs"
+workdir = "build"
+recipes = "recipes/13.1-systemd"
+
+[image]
+path = "build/linbu.img"
+# The LFS book calls 10G the minimum and 30G a reasonable size. linbu keeps
+# the source tarballs, extracted trees and build directories inside the image,
+# so 40G leaves headroom for chapter 8, and 60G is comfortable for chapter 8
+# plus extras. The image can be enlarged in place without rebuilding with:
+#   sudo .venv/bin/linbu image grow
+size = "60G"
+boot = "bios"
+partition_table = "msdos"
+filesystem = "ext4"
+label = "LFS"
+# root_device = "/dev/vda1"
+
+[qemu]
+memory = 2048
+cpus = 2
+display = false
+kvm = true
+# extra_args = ["-serial", "mon:stdio"]
+
+[network]
+# "dhcp" uses systemd-networkd + systemd-resolved.
+mode = "dhcp"
+interface_match = ["en*", "eth*"]
+
+# For a static guest address instead:
+# mode = "static"
+# address = "192.168.122.10/24"
+# gateway = "192.168.122.1"
+# dns = ["192.168.122.1", "1.1.1.1"]
+
+[system]
+hostname = "linbu"
+timezone = "UTC"
+locale = "C.UTF-8"
+keymap = "us"
+console = "ttyS0"
+
+# Locked root account by default. Create a hash with `linbu hash-password`
+# and put it here, or use root_password = "..." (stored in clear text).
+root_password_hash = ""
+# root_password = "change-me"
+# root_authorized_keys = ["ssh-ed25519 AAAA... user@host"]
+
+os_name = "Linux From Scratch"
+os_version = "13.1-systemd"
+
+# [system.users.alice]
+# password_hash = "$6$..."
+# groups = ["wheel"]
+# authorized_keys = ["ssh-ed25519 AAAA... alice@host"]
+
+[ssh]
+enabled = true
+port = 22
+permit_root_login = "prohibit-password"
+password_authentication = false
+# authorized_keys = ["ssh-ed25519 AAAA... user@host"]
+
+[kernel]
+version = "7.1.8"
+base = "defconfig"
+# extra_cmdline = "console=tty0"
+
+[kernel.options]
+# The defaults already enable virtio, ext4, devtmpfs, serial console and
+# cgroups. Add or override kernel CONFIG_* symbols here, for example:
+# CONFIG_DRM_VIRTIO_GPU = "y"
+# CONFIG_FB = "y"
+
+[packages]
+record = true
+compression = "gzip"
+
+[extras]
+# Built from BLFS 13.1-systemd after LFS chapter 8.
+ssh = true
+curl = true
+wget = true
+ca_bundle_url = "https://curl.se/ca/cacert.pem"
+# Pinning is optional. Leave empty to keep using the cached bundle.
+ca_bundle_sha256 = ""

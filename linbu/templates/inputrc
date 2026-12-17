@@ -1,0 +1,19 @@
+# Begin /etc/inputrc
+
+# Disable the bell.
+set bell-style none
+
+# Match tab completion case-insensitively.
+set completion-ignore-case on
+
+# Show all completions on the first tab.
+set show-all-if-ambiguous on
+
+"\e[1~": beginning-of-line
+"\e[4~": end-of-line
+"\e[5~": history-search-backward
+"\e[6~": history-search-forward
+"\e[3~": delete-char
+"\e[2~": quoted-insert
+
+# End /etc/inputrc

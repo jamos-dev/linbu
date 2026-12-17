@@ -1,0 +1,26 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "cleanup"
+title = "8.85. Cleaning Up"
+chapter = 8
+kind = "phase"
+
+[[steps]]
+run = '''
+find /tmp -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+'''
+
+[[steps]]
+run = '''
+find /usr/lib /usr/libexec -name \*.la -delete
+'''
+
+[[steps]]
+run = '''
+find /usr -depth -name $(uname -m)-lfs-linux-gnu\* | xargs rm -rf
+'''
+
+[[steps]]
+run = '''
+userdel -r tester
+'''

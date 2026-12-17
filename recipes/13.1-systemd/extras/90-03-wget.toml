@@ -1,0 +1,35 @@
+# Wget from BLFS 13.1-systemd.
+name = "wget"
+title = "Wget-1.25.0"
+chapter = 90
+kind = "package"
+version = "1.25.0"
+tarball = "wget-1.25.0.tar.gz"
+source_dir = "wget-1.25.0"
+
+[[steps]]
+run = '''
+NEW_LINE='#if !defined OPENSSL_NO_SSL3_METHOD '
+NEW_LINE+='&& OPENSSL_VERSION_NUMBER < 0x40000000L'
+
+sed -i "/SSL3/c $NEW_LINE" src/openssl.c
+
+unset NEW_LINE
+'''
+
+[[steps]]
+run = '''
+./configure --prefix=/usr      \
+            --sysconfdir=/etc  \
+            --with-ssl=openssl
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''

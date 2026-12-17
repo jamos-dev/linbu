@@ -1,0 +1,31 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "ninja"
+title = "8.20. Ninja-1.13.2"
+chapter = 8
+kind = "package"
+version = "1.13.2"
+tarball = "ninja-1.13.2.tar.gz"
+source_dir = "ninja-1.13.2"
+
+[[steps]]
+run = '''
+sed -i '/int Guess/a \
+  int   j = 0;\
+  char* jobs = getenv( "NINJAJOBS" );\
+  if ( jobs != NULL ) j = atoi( jobs );\
+  if ( j > 0 ) return j;\
+' src/ninja.cc
+'''
+
+[[steps]]
+run = '''
+python3 configure.py --bootstrap --verbose
+'''
+
+[[steps]]
+run = '''
+install -vm755 ninja /usr/bin/
+install -vDm644 misc/bash-completion /usr/share/bash-completion/completions/ninja
+install -vDm644 misc/zsh-completion  /usr/share/zsh/site-functions/_ninja
+'''

@@ -1,0 +1,25 @@
+# Generated from the LFS 13.1-systemd book by tools/import_book.py.
+# Do not edit by hand: changes are overwritten when the book is reimported.
+name = "bison"
+title = "7.8. Bison-3.8.2"
+chapter = 7
+kind = "package"
+version = "3.8.2"
+tarball = "bison-3.8.2.tar.xz"
+source_dir = "bison-3.8.2"
+
+[[steps]]
+run = '''
+./configure --prefix=/usr \
+            --docdir=/usr/share/doc/bison-3.8.2
+'''
+
+[[steps]]
+run = '''
+make
+'''
+
+[[steps]]
+run = '''
+make install
+'''
